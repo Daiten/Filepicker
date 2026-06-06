@@ -282,7 +282,8 @@ class App:
         if not self.current_file or not os.path.exists(self.current_file):
             messagebox.showerror("Not found", "File no longer exists."); return
         if sys.platform == "win32":
-            subprocess.run(["explorer", "/select,", self.current_file], check=False)
+            path = os.path.normpath(self.current_file)
+            subprocess.Popen(f'explorer /select,"{path}"')
         elif sys.platform == "darwin":
             subprocess.run(["open", "-R", self.current_file], check=False)
         else:
